@@ -691,7 +691,8 @@ insert into public.settings (id) values (1)
 on conflict (id) do nothing;
 
 insert into public.tests (name, short_code, category, price, display_order) values
-  ('Digital EEG',                                                  'EEG',        'EEG',      1200,  10),
+  ('Short-duration EEG(1200)',                                     'EEG-SHORT',  'EEG',      1200,  10),
+  ('Long-duration EEG(3000)',                                      'EEG-LONG',   'EEG',      3000,  15),
 
   ('EMG - Left Upper Limb',                                        'EMG-LUL',    'EMG',      1000,  20),
   ('EMG - Right Upper Limb',                                       'EMG-RUL',    'EMG',      1000,  30),
@@ -714,7 +715,7 @@ insert into public.tests (name, short_code, category, price, display_order) valu
   ('EMG & NCS of Both Upper Limbs',                                'EN-BUL',     'EMG_NCS',  2500, 160),
   ('EMG & NCS of Both Lower Limbs',                                'EN-BLL',     'EMG_NCS',  2500, 170),
   ('EMG & NCS of All 4 Limbs',                                     'EN-4L',      'EMG_NCS',  5000, 180),
-
+  ('EMG & NCS of Single Limb',                                     'EN-SL',      'EMG_NCS',  2500, 185),
   ('NCS of Facial Nerves',                                         'NCS-FACE',   'NCS',      1000, 190),
   ('EMG of Facial Muscles',                                        'EMG-FACE',   'EMG',      1500, 200),
 
@@ -798,3 +799,29 @@ grant execute on function public.promote_to_admin(text) to postgres, service_rol
 --   update public.profiles
 --      set role = 'ADMIN', status = 'APPROVED', approved_at = now()
 --    where email = 'your.admin@gmail.com';
+
+-- ############### 0006_update_test_catalogue.sql ###############
+
+update public.tests
+set name = 'Short-duration EEG(1200)',
+    short_code = 'EEG-SHORT',
+    category = 'EEG',
+    price = 1200,
+    display_order = 10
+where name = 'Digital EEG';
+
+insert into public.tests (name, short_code, category, price, display_order)
+values ('Long-duration EEG(3000)', 'EEG-LONG', 'EEG', 3000, 15)
+on conflict (name) do update
+set short_code = excluded.short_code,
+    category = excluded.category,
+    price = excluded.price,
+    display_order = excluded.display_order;
+
+insert into public.tests (name, short_code, category, price, display_order)
+values ('EMG & NCS of Single Limb', 'EN-SL', 'EMG_NCS', 2500, 185)
+on conflict (name) do update
+set short_code = excluded.short_code,
+    category = excluded.category,
+    price = excluded.price,
+    display_order = excluded.display_order;

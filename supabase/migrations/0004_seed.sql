@@ -8,7 +8,8 @@ insert into public.settings (id) values (1)
 on conflict (id) do nothing;
 
 insert into public.tests (name, short_code, category, price, display_order) values
-  ('Digital EEG',                                                  'EEG',        'EEG',      1200,  10),
+  ('Short-duration EEG(1200)',                                     'EEG-SHORT',  'EEG',      1200,  10),
+  ('Long-duration EEG(3000)',                                      'EEG-LONG',   'EEG',      3000,  15),
 
   ('EMG - Left Upper Limb',                                        'EMG-LUL',    'EMG',      1000,  20),
   ('EMG - Right Upper Limb',                                       'EMG-RUL',    'EMG',      1000,  30),
@@ -31,6 +32,7 @@ insert into public.tests (name, short_code, category, price, display_order) valu
   ('EMG & NCS of Both Upper Limbs',                                'EN-BUL',     'EMG_NCS',  2500, 160),
   ('EMG & NCS of Both Lower Limbs',                                'EN-BLL',     'EMG_NCS',  2500, 170),
   ('EMG & NCS of All 4 Limbs',                                     'EN-4L',      'EMG_NCS',  5000, 180),
+  ('EMG & NCS of Single Limb',                                     'EN-SL',      'EMG_NCS',  2500, 185),
 
   ('NCS of Facial Nerves',                                         'NCS-FACE',   'NCS',      1000, 190),
   ('EMG of Facial Muscles',                                        'EMG-FACE',   'EMG',      1500, 200),
