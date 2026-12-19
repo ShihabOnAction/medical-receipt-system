@@ -1,7 +1,7 @@
 -- Update existing installations and add the revised EEG/EMG-NCS options.
 
 update public.tests
-set name = 'Short-duration EEG(1200)',
+set name = 'Short-duration EEG',
     short_code = 'EEG-SHORT',
     category = 'EEG',
     price = 1200,
@@ -9,7 +9,7 @@ set name = 'Short-duration EEG(1200)',
 where name = 'Digital EEG';
 
 insert into public.tests (name, short_code, category, price, display_order)
-values ('Long-duration EEG(3000)', 'EEG-LONG', 'EEG', 3000, 15)
+values ('Long-duration EEG', 'EEG-LONG', 'EEG', 3000, 15)
 on conflict (name) do update
 set short_code = excluded.short_code,
     category = excluded.category,

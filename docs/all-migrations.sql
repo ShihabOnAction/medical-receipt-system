@@ -691,8 +691,8 @@ insert into public.settings (id) values (1)
 on conflict (id) do nothing;
 
 insert into public.tests (name, short_code, category, price, display_order) values
-  ('Short-duration EEG(1200)',                                     'EEG-SHORT',  'EEG',      1200,  10),
-  ('Long-duration EEG(3000)',                                      'EEG-LONG',   'EEG',      3000,  15),
+  ('Short-duration EEG',                                           'EEG-SHORT',  'EEG',      1200,  10),
+  ('Long-duration EEG',                                            'EEG-LONG',   'EEG',      3000,  15),
 
   ('EMG - Left Upper Limb',                                        'EMG-LUL',    'EMG',      1000,  20),
   ('EMG - Right Upper Limb',                                       'EMG-RUL',    'EMG',      1000,  30),
@@ -803,7 +803,7 @@ grant execute on function public.promote_to_admin(text) to postgres, service_rol
 -- ############### 0006_update_test_catalogue.sql ###############
 
 update public.tests
-set name = 'Short-duration EEG(1200)',
+set name = 'Short-duration EEG',
     short_code = 'EEG-SHORT',
     category = 'EEG',
     price = 1200,
@@ -811,7 +811,7 @@ set name = 'Short-duration EEG(1200)',
 where name = 'Digital EEG';
 
 insert into public.tests (name, short_code, category, price, display_order)
-values ('Long-duration EEG(3000)', 'EEG-LONG', 'EEG', 3000, 15)
+values ('Long-duration EEG', 'EEG-LONG', 'EEG', 3000, 15)
 on conflict (name) do update
 set short_code = excluded.short_code,
     category = excluded.category,
@@ -825,3 +825,21 @@ set short_code = excluded.short_code,
     category = excluded.category,
     price = excluded.price,
     display_order = excluded.display_order;
+
+-- ############### 0007_clean_eeg_test_names.sql ###############
+
+update public.tests
+set name = 'Short-duration EEG',
+    short_code = 'EEG-SHORT',
+    category = 'EEG',
+    price = 1200,
+    display_order = 10
+where name in ('Short-duration EEG(1200)', 'Digital EEG');
+
+update public.tests
+set name = 'Long-duration EEG',
+    short_code = 'EEG-LONG',
+    category = 'EEG',
+    price = 3000,
+    display_order = 15
+where name = 'Long-duration EEG(3000)';
